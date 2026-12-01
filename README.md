@@ -25,3 +25,6 @@
 
 ## Обновить лабораторию
 Картинки берутся из `evo-brain-sim/results/` (png → webp, gif → mp4 через ffmpeg).
+
+## Для поисковиков и ИИ-краулеров
+`build.py` генерирует `sitemap.xml` (с hreflang), `robots.txt`, `llms.txt`, а в каждую страницу вшивает JSON-LD (Person + WebSite/Article). Править — в `build.py` и `src/templates/base.html`, не руками.
