@@ -170,4 +170,9 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://alexeymeshkov.ru/articles/seo-geo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alexeymeshkov.ru/articles/seo-geo/"/>
   </url>
+  <url>
+    <loc>https://alexeymeshkov.ru/lab/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://alexeymeshkov.ru/lab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexeymeshkov.ru/lab/"/>
+  </url>
 </urlset>
