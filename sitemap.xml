@@ -129,6 +129,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alexeymeshkov.ru/lab/learning/"/>
   </url>
   <url>
+    <loc>https://alexeymeshkov.ru/lab/brain-learning/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://alexeymeshkov.ru/lab/brain-learning/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexeymeshkov.ru/lab/brain-learning/"/>
+  </url>
+  <url>
     <loc>https://alexeymeshkov.ru/lab/lynx-hare/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://alexeymeshkov.ru/lab/lynx-hare/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://alexeymeshkov.ru/en/lab/lynx-hare/"/>
