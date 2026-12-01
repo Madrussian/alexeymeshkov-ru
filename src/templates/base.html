@@ -14,7 +14,13 @@
 <meta property="og:type" content="{{ 'website' if page == 'home' else 'article' }}">
 <meta property="og:locale" content="{{ t.og_locale }}">
 {% if meta.og_image %}<meta property="og:image" content="{{ meta.og_image }}">
-{% endif %}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231A1511'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%236B7A3A'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%23D9A441'/%3E%3Crect x='6' y='9' width='4' height='4' fill='%23C8323C'/%3E%3C/svg%3E">
+{% endif %}{% set person = {"@type": "Person", "@id": site ~ "/#person", "name": t.name, "jobTitle": "AI Product Lead", "url": site ~ "/", "sameAs": ["https://github.com/Madrussian"]} %}
+{% if page == "home" %}{% set node = {"@type": "WebSite", "url": site ~ "/", "name": t.name, "inLanguage": lang, "publisher": {"@id": site ~ "/#person"}} %}
+{% else %}{% set node = {"@type": "Article", "headline": meta.og_title, "description": meta.description, "url": site ~ p(path), "inLanguage": lang, "author": {"@id": site ~ "/#person"}} %}
+{% if meta.og_image %}{% set _ = node.update({"image": meta.og_image}) %}{% endif %}{% endif %}
+{% set ld = {"@context": "https://schema.org", "@graph": [person, node]} %}
+<script type="application/ld+json">{{ ld | tojson }}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231A1511'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%236B7A3A'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%23D9A441'/%3E%3Crect x='6' y='9' width='4' height='4' fill='%23C8323C'/%3E%3C/svg%3E">
 {% if t.preload_font %}<link rel="preload" href="{{ t.preload_font }}" as="font" type="font/woff2" crossorigin>
 {% endif %}<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css">
@@ -27,7 +33,7 @@
       <a href="{{ nav_href('#side') }}">Side</a>
       <a href="{{ nav_href('#products') }}">{{ t.nav.products }}</a>
       <a href="{{ nav_href('#path') }}">{{ t.nav.path }}</a>
-      <a href="{{ p('/lab/' if lang == 'ru' else '/lab/evo-brain/') if page in ('home', 'evo', 'lab') else p('/#lab') }}"{% if page != 'home' %} aria-current="page"{% endif %}>{{ t.nav.lab }}</a>
+      <a href="{{ p('/lab/' if lang == 'ru' else '/lab/evo-brain/') if page in ('home', 'evo', 'lab') else p('/#lab') }}"{% if page not in ('home', 'seo-geo') %} aria-current="page"{% endif %}>{{ t.nav.lab }}</a>
       <a href="{{ nav_href('#contact') }}">{{ t.nav.contact }}</a>
     </nav>
     <nav class="langs" aria-label="{{ t.lang_label }}">
