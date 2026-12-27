@@ -131,6 +131,13 @@
   <url>
     <loc>https://alexeymeshkov.ru/lab/brain-learning/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://alexeymeshkov.ru/lab/brain-learning/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexeymeshkov.ru/en/lab/brain-learning/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexeymeshkov.ru/lab/brain-learning/"/>
+  </url>
+  <url>
+    <loc>https://alexeymeshkov.ru/en/lab/brain-learning/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://alexeymeshkov.ru/lab/brain-learning/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexeymeshkov.ru/en/lab/brain-learning/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alexeymeshkov.ru/lab/brain-learning/"/>
   </url>
   <url>
@@ -168,6 +175,13 @@
   <url>
     <loc>https://alexeymeshkov.ru/lab/prediction/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://alexeymeshkov.ru/lab/prediction/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexeymeshkov.ru/en/lab/prediction/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexeymeshkov.ru/lab/prediction/"/>
+  </url>
+  <url>
+    <loc>https://alexeymeshkov.ru/en/lab/prediction/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://alexeymeshkov.ru/lab/prediction/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexeymeshkov.ru/en/lab/prediction/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alexeymeshkov.ru/lab/prediction/"/>
   </url>
   <url>
