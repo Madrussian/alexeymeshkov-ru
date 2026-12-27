@@ -1,0 +1,142 @@
+---
+title: "Do you need a brain to learn — Alexey Meshkov’s lab"
+description: "Iteration 3: learning is possible only through neurons, and predators are back in the world. The brain persists where learning pays, but weakly and only “sometimes”."
+og_title: "Do you need a brain to learn"
+og_description: "Where learning pays, the brain does not disappear. But it is retained rather than grown, and only in some runs. Predators give neurons a second job."
+og_image: "https://alexeymeshkov.ru/lab/brain-learning/img/exp2_main_heatmap_brain.webp"
+---
+    <div class="prose">
+      <h1>Do you need a brain to learn</h1>
+      <p class="lead">Last time learning evolved exactly where it should, but the brain never grew: animals could learn without neurons. Now I have ruled that out: an animal can learn only as much as its neurons can hold. The brain began to persist where learning pays. But the effect is weak, and it does not show up everywhere or in every run.</p>
+      <p class="muted">Iteration 3 of the evo-brain-sim prototype. A toy model, not a study: the conclusions apply to the model, not to nature. November 2026.</p>
+      <p>A follow-up to <a href="{{ p('/lab/learning/') }}">iteration 2</a>. There, learning worked directly, bypassing the neurons, and so did not require a brain. That was the main question left for “what’s next”.</p>
+    </div>
+
+    <div class="prose">
+      <h2>An example: the notebook</h2>
+      <p>Imagine that red berries are edible this season and blue ones the next. To remember that, you have to write it down somewhere. A note takes up space, and space costs energy. In return, you can reread the note and avoid being poisoned.</p>
+      <ul>
+        <li>If the berries are always red, there is nothing to write down: “red is edible” has long been in the genes.</li>
+        <li>If the colour changes every five minutes, the note goes out of date before it is any use. The notebook is just dead weight.</li>
+        <li>The notebook pays off in between: the colour changes between generations but holds within a lifetime.</li>
+      </ul>
+      <p>This is the logic of the biologist David Stephens (<a href="#stevens">see the note below</a>): learning pays when the environment changes, but not too fast.</p>
+      <p>In the model the “notebook” is the hidden neurons. Learning used to bypass them, as if memory were free. Now nothing can be learned without neurons: one neuron holds a small “correction” to the innate attraction, six hold the full range. The learning rate is still set by a separate gene, while the neurons determine how much can be learned. A neuron costs the same as before: 0.002 energy per tick.</p>
+    </div>
+
+    <div class="prose">
+      <h2>In short</h2>
+      <ul>
+        <li><b>The brain persists where learning pays.</b> Where the world changes slowly within a lifetime, herbivores average 0.34 neurons. Where it changes fast, 0.12 (a difference of 5.4 standard errors). In iteration 2 these two halves of the map did not differ.</li>
+        <li><b>The brain does not grow; it is just not lost.</b> Everyone starts with one neuron. Where learning is useless, the brain shrinks to 0.1 within ~3,000 ticks. Where it is useful, it hovers around 0.3–1.0 and does not climb even over 30,000 ticks.</li>
+        <li><b>It happens only “sometimes”.</b> A population averaging more than half a neuron emerged in 16 of 83 runs where learning pays, and in none of the 59 where it does not. In the remaining runs the brain stays at “background” level.</li>
+        <li><b>Predators are back</b> and survived in 83% of runs. But only with tuned parameters and an “establishment window” (more on this below).</li>
+        <li><b>With predators, neurons gain a second job.</b> The brain persists even without learning: neurons are needed for more than the “notebook”.</li>
+      </ul>
+    </div>
+
+    <div class="prose">
+      <h2>The main map: where the brain persists</h2>
+      <p>The same grid as in iteration 2: the horizontal axis is how often the “good” colour changes between generations, the vertical axis how often it changes within a lifetime. Each cell is 6 runs of 10,000 ticks. On the left is the number of hidden neurons at the end; on the right, iteration 2 for comparison.</p>
+    </div>
+    <figure class="wide"><img src="/lab/brain-learning/img/exp2_main_heatmap_brain.webp" alt="Number of hidden neurons at the end of evolution in iteration 3 and iteration 2, across the grid of world change" loading="lazy" width="1625"><figcaption>Left: iteration 3 (learning only through neurons). Right: iteration 2. Dark means there is a brain, light means almost none. Fast change within a lifetime (the upper rows) is light in both. Chart labels are in Russian.</figcaption></figure>
+    <div class="prose">
+      <ul>
+        <li><b>In a stable world there is no brain</b> (0.08): knowledge has moved into the genes and there is nothing to learn. This is the same prediction by Stephens (<a href="#stevens">note below</a>), now visible in the neurons too.</li>
+        <li><b>The distribution is bimodal.</b> A population either “switches” to a brain and learning (1–2 neurons, a learning rate of 0.4–0.9) or stays almost brainless. Hence the large errors in individual cells.</li>
+        <li><b>The ridge is not where it was in iteration 2.</b> Within the ridge, the cells do not differ significantly from one another.</li>
+      </ul>
+    </div>
+
+    <div class="prose">
+      <h2>How learning and the brain are linked</h2>
+    </div>
+    <figure class="wide"><img src="/lab/brain-learning/img/exp2c_learning_vs_brain.webp" alt="Left: learning rate and neuron count in each run of iterations 2 and 3. Right: mean learning rate of individuals by neuron count" loading="lazy" width="1430"><figcaption>Left: each dot is one run (r = 0.43 across runs); grey is iteration 2, colour is iteration 3. Right: within populations, individuals with more neurons learn at about the same rate.</figcaption></figure>
+    <div class="prose">
+      <ul>
+        <li>Across the cells of the map, learning rate and neuron count are correlated: r = 0.68. In iteration 2 there was no link.</li>
+        <li><b>But within a single population there is no link.</b> Individuals with bigger brains learn at almost the same rate as the rest. The link shows up between worlds, not as “a clever head learns faster”.</li>
+        <li><b>A chicken-and-egg trap.</b> A neuron without learning is useless; learning without a neuron is impossible. Selection has to catch both mutations at once. Hence the “sometimes”. The effect is stronger when one neuron holds a lot (a capacity of 1.0 instead of 0.5): then the very first neuron brings a noticeable benefit.</li>
+      </ul>
+    </div>
+
+    <div class="prose">
+      <h2>A check: is it learning that keeps the brain?</h2>
+      <p>The same points and the same seeds, but with learning permanently disabled.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Point on the map</th><th>neurons with learning</th><th>neurons without learning</th></tr></thead>
+          <tbody>
+            <tr><td>stable world</td><td>0.08</td><td>0.11</td></tr>
+            <tr><td>moderate change between generations</td><td><b>0.69</b></td><td>0.20</td></tr>
+            <tr><td>change every generation</td><td>0.17</td><td>0.14</td></tr>
+            <tr><td>fast change within a lifetime</td><td>0.08</td><td>0.10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Without learning and without predators, no run sustains a brain above 0.43 neurons. With learning, at the point where learning pays, two runs out of five reach 1.2 and 1.8. The direction is as expected, but because the outcome is bimodal the difference is only 1.4 standard errors. This is not strong evidence.</p>
+    </div>
+    <figure class="wide"><img src="/lab/brain-learning/img/exp2e_nolearn_control.webp" alt="Number of neurons with learning allowed and with learning disabled at four points on the map, without and with predators" loading="lazy" width="1430"></figure>
+
+    <div class="prose">
+      <h2>Predators are back</h2>
+      <p>In iteration 2 the predators had to be removed: in the patch world they went extinct in every run. Herbivores are few, they stay in the patches and they are “skinny”, so one catch gives a predator too little energy. For predators to survive, several things had to be tuned:</p>
+      <ul>
+        <li><b>A “thrifty” predator:</b> a metabolic cost of 0.004 instead of 0.015, with cheaper movement and attacks.</li>
+        <li><b>The same birth rate as herbivores:</b> a reproduction threshold of 1.2 instead of 2.0.</li>
+        <li><b>Cover:</b> in dense vegetation 75% of attacks fail. This limits itself: a cell that has been grazed bare no longer gives cover.</li>
+        <li><b>An establishment window.</b> The founding predators appear at tick 1,500. If they die out before tick 3,500, a new group arrives, up to three times. After that there is no more help: the population lives on its own for at least 6,500 ticks.</li>
+      </ul>
+      <p><b>The result: predators survived in 124 of 150 runs (83%).</b> Without the establishment window it would have been 61%. The bottleneck is colonisation itself: for founders with random brains and sparse prey, survival is a lottery. A first trial that seemed to give 11 out of 12 turned out to be luck on a small number of seeds and did not hold up on the full grid. The final figure is computed over all 150 runs, with no selection.</p>
+      <p>The price: the model has more predators than herbivores (300–650 versus 220–400). In nature it is the other way round. That is the cost of a “thrifty” predator, not a realistic pyramid.</p>
+    </div>
+
+    <div class="prose">
+      <h2>What predators change</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th></th><th>without predators</th><th>with predators</th></tr></thead>
+          <tbody>
+            <tr><td>neurons where learning pays</td><td>0.34</td><td><b>0.52</b></td></tr>
+            <tr><td>neurons where it does not</td><td>0.12</td><td>0.19</td></tr>
+            <tr><td>runs with a brain above 0.5 neurons, where learning pays</td><td>16 of 83</td><td>23 of 80</td></tr>
+            <tr><td>correlation of learning rate and brain across the map (r)</td><td>0.68</td><td>0.48</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The shape of the map is the same, but everything is shifted up. Learning is not the reason: with learning disabled, the control gives 0.25–0.71 neurons with predators and 0.10–0.20 without. So next to predators neurons are useful in their own right. The likely reason: an innate “run away”, wired through an ordinary network, can do things that direct colour “values” cannot. This is a hypothesis; I have not tested it.</p>
+      <p>Predators added a second, independent reason to keep neurons. That is why the link between learning and the brain is weaker with them (0.48 versus 0.68).</p>
+    </div>
+    <figure class="wide"><img src="/lab/brain-learning/img/exp3b_predator_effect.webp" alt="Difference between the world with predators and without: herbivore neuron count and learning rate across the grid" loading="lazy" width="1625"><figcaption>Red means more with predators, blue means less. Neuron count and learning rate are higher across almost the whole map.</figcaption></figure>
+
+    <div class="prose">
+      <h2>Learning switched off, neurons kept</h2>
+      <p>As in iteration 2: take an evolved population and switch learning off in a copy of the world, leaving the neurons alone.</p>
+      <ul>
+        <li><b>The population is no smaller without learning.</b> There is no population-level benefit, as before. What benefits the individual does not necessarily benefit the population.</li>
+        <li><b>The learners’ advantage has weakened.</b> In iteration 2, at the peak point, non-learners were displaced almost completely (a share of 0.06). Now it is 0.41 ± 0.16 and inconsistent: in one run the non-learners are displaced, in another it is the reverse. In a small population, drift decides a lot over 1,000 ticks.</li>
+        <li><b>Learning is weaker overall, too.</b> The maximum learning rate is 0.45, against 0.72 in iteration 2: an individual has 0.2–0.9 neurons on average, and most can learn only a little.</li>
+      </ul>
+    </div>
+
+    <div class="prose">
+      <h2>What this means for the Lab’s thesis</h2>
+      <p>The prediction “where learning pays, a brain is needed” holds in the model in direction, but weakly. The brain did not grow; it was retained. And it was retained where it has work to do: learning in a changing world, and also escaping predators. For AI, one cautious thought follows: the ability to learn is not the same as model size, and size will not appear by itself unless the environment gives it a specific job. But that is a consequence of a toy model, not proof.</p>
+    </div>
+
+    <div class="prose">
+      <div class="note">
+        <p><b>Limitations.</b> The effect is weak and bimodal: the average brain is smaller than the initial one neuron, so “the brain is retained” is more accurate than “the brain grows”. Each cell of the map has 5–6 seeds, and the spread is large. The link between learning and neurons is imposed by the capacity rule rather than emerging by itself: plastic synapses inside the network still do not work, and the strength of the effect depends heavily on how much one neuron can hold. Within a single population the link is not visible. Predators survive thanks to tuned parameters and the establishment window, the tuning used a small number of seeds, and their numbers are unrealistic. Significance was assessed crudely, as a difference greater than two standard errors, with no correction for multiple comparisons. The world is small (56 × 56), with 10,000 ticks per run.</p>
+      </div>
+
+      <p class="muted" id="stevens"><b>Who is Stephens.</b> Here and in <a href="{{ p('/lab/learning/') }}">iteration 2</a>, “Stephens” is David W. Stephens, an evolutionary biologist. In his 1991 paper “Change, regularity, and value in the evolution of animal learning” (Behavioral Ecology) he showed when it pays evolution to leave knowledge to learning and when to write it into the genes. If the environment does not change, knowledge moves into the genes. If it changes between generations but is stable within a lifetime, learning pays. If it changes too fast, what is learned goes out of date before it pays off. I am testing this prediction on a toy model; this is not a summary of his conclusions about real animals.<br>Source: Stephens D. W. (1991). Change, regularity, and value in the evolution of animal learning. <i>Behavioral Ecology</i>, 2(1), 77–89. <a href="https://doi.org/10.1093/beheco/2.1.77" rel="noopener">doi:10.1093/beheco/2.1.77</a>.</p>
+
+      <h2>What’s next</h2>
+      <ol>
+        <li>Break the chicken-and-egg trap: give neurons a cheap benefit even without learning, or start with a bigger brain and see where it is retained.</li>
+        <li>A link between learning and neurons that emerges by itself: plastic synapses in the hidden layer with a working rule.</li>
+        <li>Predators without the establishment window, in a more realistic ratio to their prey.</li>
+        <li>More runs in the ridge cells and in the ablation, so that bimodality does not eat up the significance.</li>
+      </ol>
+      <p>The next step on this line is <a href="{{ p('/lab/prediction/') }}">iteration 4: when does prediction pay off</a>. Code, data and charts are in the evo-brain-sim repository (iteration 3). To discuss, <a href="https://t.me/AlexeyMoh" rel="noopener">message me on Telegram</a>.</p>
+    </div>

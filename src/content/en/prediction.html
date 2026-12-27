@@ -1,0 +1,73 @@
+---
+title: "When does prediction pay off — Alexey Meshkov’s lab"
+description: "Iteration 4: two pastures, seasons and a trek without food. A predictor against a reactive animal: where prediction stops paying, and why seeing clearly matters more than guessing."
+og_title: "When does prediction pay off"
+og_description: "Prediction pays while the world runs like clockwork. When the rhythm drifts, it is better to follow what you see. And with poor eyesight, almost all the benefit comes from cleaning up the signal, not from guessing."
+og_image: "https://alexeymeshkov.ru/lab/prediction/img/foresight_vs_noise.webp"
+---
+    <div class="prose">
+      <h1>When does prediction pay off</h1>
+      <p class="lead">A brain that can predict costs energy. I tested when that price is justified. The answer: while the world runs almost like clockwork. The more the rhythm drifts, the smaller the benefit of prediction, and at some point it disappears. And with poor eyesight, almost all the benefit comes from seeing clearly, not from guessing.</p>
+      <p class="muted">Iteration 4 of the evo-brain-sim prototype. A quick test on a small model: the conclusions apply to the model, not to nature. November 2026.</p>
+      <div class="note">
+        <p><b>Correction, 27 December 2026.</b> This page used to give “+30 units of energy” and a threshold of 0.25 as general numbers. I repeated the calculation on 24 new runs. A gain that large appears only when reactive animals live nearby, and the threshold shifts with the neighbours and with how far ahead the predictor looks. The direction of the conclusion has not changed: the more the rhythm drifts, the smaller the benefit of prediction.</p>
+      </div>
+      <p>A follow-up to iterations <a href="{{ p('/lab/evo-brain/') }}">1</a> and <a href="{{ p('/lab/learning/') }}">2</a> (and also <a href="{{ p('/lab/brain-learning/') }}">3</a>). There, a neuron cost energy, and learning paid when the world changed between generations. Now the question is about the next step: why should an animal predict rather than simply react?</p>
+    </div>
+
+    <div class="prose">
+      <h2>An example: two pastures</h2>
+      <p>Grass grows on one pasture, then on the other, with the seasons. The trek between them takes 10 days without food.</p>
+      <ul>
+        <li><b>The reactive animal</b> sees that the grass here has run out, and only then sets off. It starves for the ten days on the road.</li>
+        <li><b>The predictor</b> senses that the season is about to change and leaves early. It arrives just in time for fresh grass. But “sensing the season” costs it energy.</li>
+      </ul>
+      <p>The model works the same way: a hidden phase of the rhythm, two food zones, a transit without food, a noisy “eye”. A third character is needed so that prediction is not confused with something else: <b>the “denoiser”</b> cleans the noise out of the signal just as the predictor does, but acts on what it sees now, without looking ahead. The predictor and the denoiser pay the same for their machinery: 0.02 per tick, about 4% of income (like a neuron in the first iteration).</p>
+    </div>
+
+    <div class="prose">
+      <h2>In short</h2>
+      <ul>
+        <li><b>The obvious part:</b> if the seasons run like clockwork, the predictor wins: it does not starve on the road.</li>
+        <li><b>There is a boundary, but no single number for it.</b> The more the rhythm drifts, the more often the predictor sets off at the wrong time. Where exactly prediction stops paying depends on who lives nearby and on how far ahead it looks.</li>
+        <li><b>Seeing clearly matters more than guessing.</b> When the eyes are very noisy, the predictor beats the reactive animal by ~80 units of energy, but barely beats the denoiser. Almost all of the gain comes from cleaning up the signal, not from prediction.</li>
+        <li><b>The cost of the machinery hardly matters</b> while it is small: at 4% of income nothing changes, at ~16% there are noticeably fewer predictors.</li>
+        <li><b>The more expensive it is to be late, the more valuable it is to act ahead,</b> but the threshold is lower too: with a transit of 20 ticks, prediction stops paying at a rhythm drift of only about 0.15.</li>
+      </ul>
+    </div>
+
+    <div class="prose">
+      <h2>Where the boundary lies</h2>
+      <p>The predictor and the denoiser receive the same cleaned signal. The only difference between them is acting ahead, so the left chart shows the pure benefit of prediction. The three lines are three levels of noise in the eyes.</p>
+      <ul>
+        <li><b>Almost noise-free eyes:</b> with a perfect clock, prediction gives +30 units of energy over 200 ticks if reactive animals live nearby. Without them the gain is about +6.5, and only when looking half a transit ahead; when looking a full transit ahead, there is almost no gain. The benefit fades as the drift grows.</li>
+        <li><b>Moderate noise:</b> with a perfect clock, +13 next to reactive animals and +6 without them, when looking half a transit ahead. At a drift of about 0.3 radians per tick, the benefit falls within the margin of error in both cases. Without reactive animals, looking a full transit ahead is already harmful: −8.</li>
+        <li><b>Heavy noise:</b> prediction adds almost nothing to cleaning up the signal, and it is already harmful at a small rhythm drift.</li>
+      </ul>
+    </div>
+    <figure class="wide"><img src="/lab/prediction/img/foresight_vs_noise.webp" alt="Left: the gain from prediction alone as the rhythm drifts; right: the predictor’s gain over the reactive animal. Three levels of noise in the eyes" loading="lazy" width="1320"><figcaption>Horizontal axis: how much the rhythm drifts. Left: what acting ahead alone gives. Right: what the whole machinery (cleaning the signal plus acting ahead) gives against the reactive animal. Error bars: standard error over 8 runs. 1,024 runs in total. This is the original experiment, in which reactive animals, denoisers and predictors live together. Chart labels are in Russian: blue is almost noise-free eyes, orange is moderate noise, green is heavy noise.</figcaption></figure>
+
+    <div class="prose">
+      <h2>Why “seeing clearly” matters more</h2>
+      <p>The right chart. Under heavy noise the reactive animal simply rushes back and forth: the signal pulls it to one pasture, then to the other, and every trek costs 10 days without food. The predictor beats it by ~80 units. But the denoiser, which predicts nothing and has merely stopped twitching, gets almost as much. So the main benefit of the “clever” machinery here is not guessing the future but understanding what is happening now.</p>
+      <p>For AI this raises an awkward question. When we praise a model for “prediction”, what exactly are we measuring: understanding of a law, or the cleaning of a noisy input?</p>
+    </div>
+
+    <div class="prose">
+      <h2>What this means for the Lab’s thesis</h2>
+      <p>Prediction is not a free gift. It pays off when the world is regular enough and being late is expensive. Teaching AI to predict means giving it an environment with laws and a price for mistakes, not only texts in which the regularity has already been digested and retold. But that is a consequence of a toy model, not proof.</p>
+    </div>
+
+    <div class="prose">
+      <div class="note">
+        <p><b>Limitations.</b> This is about the model, not nature: I set the rhythm, the zones, the cost and the transit time, and the gain and the threshold also depend on who lives nearby and on how far ahead the predictor looks. <b>The filter is ideal:</b> it knows both how much the rhythm drifts and how noisy the eyes are, so the benefit of prediction here is an upper bound; a real animal would have to learn this. <b>The predictor knows the period of the rhythm from birth</b>, as innate knowledge; I have not tested learning it from scratch. There are no neurons in the model: prediction is a module with a cost, not an evolved network, so this answers “when does it pay”, not “how does it arise”. The evolved shares of the types are a poor indicator because food is shared, so the threshold was measured by energy gain at equal shares. The thresholds were found by interpolation on a grid of eight points, and the spread near the boundary is large. A weakened filter was tested at only one noise level.</p>
+      </div>
+
+      <h2>What’s next</h2>
+      <ol>
+        <li>Let the period of the rhythm be learned rather than known from birth: how much of a lifetime does that take, and what happens if the rhythm itself slowly changes?</li>
+        <li>Replace the ideal filter with a neural network whose neurons cost energy, as in the first iteration.</li>
+        <li>Test whether prediction arises by itself, without a built-in module.</li>
+      </ol>
+      <p>Code, data and charts are in the evo-brain-sim repository (iteration 4). To discuss, <a href="https://t.me/AlexeyMoh" rel="noopener">message me on Telegram</a>.</p>
+    </div>
