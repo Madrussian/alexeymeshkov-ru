@@ -14,12 +14,12 @@
 <meta property="og:url" content="https://alexeymeshkov.ru/en/lab/prediction/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://alexeymeshkov.ru/lab/prediction/img/foresight_vs_noise.webp">
+<meta property="og:image" content="https://alexeymeshkov.ru/lab/prediction/img/foresight_vs_noise.en.webp">
 
 
 
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://alexeymeshkov.ru/#person", "@type": "Person", "jobTitle": "AI Product Lead", "name": "Alexey Meshkov", "sameAs": ["https://github.com/Madrussian"], "url": "https://alexeymeshkov.ru/"}, {"@type": "Article", "author": {"@id": "https://alexeymeshkov.ru/#person"}, "description": "Iteration 4: two pastures, seasons and a trek without food. A predictor against a reactive animal: where prediction stops paying, and why seeing clearly matters more than guessing.", "headline": "When does prediction pay off", "image": "https://alexeymeshkov.ru/lab/prediction/img/foresight_vs_noise.webp", "inLanguage": "en", "url": "https://alexeymeshkov.ru/en/lab/prediction/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://alexeymeshkov.ru/#person", "@type": "Person", "jobTitle": "AI Product Lead", "name": "Alexey Meshkov", "sameAs": ["https://github.com/Madrussian"], "url": "https://alexeymeshkov.ru/"}, {"@type": "Article", "author": {"@id": "https://alexeymeshkov.ru/#person"}, "description": "Iteration 4: two pastures, seasons and a trek without food. A predictor against a reactive animal: where prediction stops paying, and why seeing clearly matters more than guessing.", "headline": "When does prediction pay off", "image": "https://alexeymeshkov.ru/lab/prediction/img/foresight_vs_noise.en.webp", "inLanguage": "en", "url": "https://alexeymeshkov.ru/en/lab/prediction/"}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231A1511'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%236B7A3A'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%23D9A441'/%3E%3Crect x='6' y='9' width='4' height='4' fill='%23C8323C'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/unbounded-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
@@ -79,10 +79,10 @@
       <ul>
         <li><b>Almost noise-free eyes:</b> with a perfect clock, prediction gives +30 units of energy over 200 ticks if reactive animals live nearby. Without them the gain is about +6.5, and only when looking half a transit ahead; when looking a full transit ahead, there is almost no gain. The benefit fades as the drift grows.</li>
         <li><b>Moderate noise:</b> with a perfect clock, +13 next to reactive animals and +6 without them, when looking half a transit ahead. At a drift of about 0.3 radians per tick, the benefit falls within the margin of error in both cases. Without reactive animals, looking a full transit ahead is already harmful: −8.</li>
-        <li><b>Heavy noise:</b> prediction adds almost nothing to cleaning up the signal, and it is already harmful at a small rhythm drift.</li>
+        <li><b>Heavy noise:</b> prediction adds almost nothing to cleaning up the signal, and from a rhythm drift of 0.2 radians per tick it is already harmful.</li>
       </ul>
     </div>
-    <figure class="wide"><img src="/lab/prediction/img/foresight_vs_noise.webp" alt="Left: the gain from prediction alone as the rhythm drifts; right: the predictor’s gain over the reactive animal. Three levels of noise in the eyes" loading="lazy" width="1320"><figcaption>Horizontal axis: how much the rhythm drifts. Left: what acting ahead alone gives. Right: what the whole machinery (cleaning the signal plus acting ahead) gives against the reactive animal. Error bars: standard error over 8 runs. 1,024 runs in total. This is the original experiment, in which reactive animals, denoisers and predictors live together. Chart labels are in Russian: blue is almost noise-free eyes, orange is moderate noise, green is heavy noise.</figcaption></figure>
+    <figure class="wide"><picture><source media="(max-width: 600px)" srcset="/lab/prediction/img/foresight_vs_noise.en-narrow.webp"><img src="/lab/prediction/img/foresight_vs_noise.en.webp" alt="Left: the gain from prediction alone as the rhythm drifts; right: the predictor’s gain over the reactive animal. Three levels of noise in the eyes" loading="lazy" width="1320"></picture><figcaption>Horizontal axis: how much the rhythm drifts. Left: what acting ahead alone gives. Right: what the whole machinery (cleaning the signal plus acting ahead) gives against the reactive animal. Error bars: standard error over 8 runs. 192 runs in total. This is the original experiment, in which reactive animals, denoisers and predictors live together. On a narrow screen the left chart is on top and the right one below.</figcaption></figure>
 
     <div class="prose">
       <h2>Why “seeing clearly” matters more</h2>
